@@ -3,7 +3,9 @@
 #   curl -fsSL https://raw.githubusercontent.com/Zer0dot/saturn-selfhost/main/install.sh | bash
 #
 # Downloads the latest release, verifies its checksum, and installs the
-# `saturn` command for the current user (no sudo).
+# `saturn` command for the current user (no sudo). `saturn up` runs natively
+# and fetches its matching native bundle on first start; `saturn --vm up`
+# boots the microVM.
 #
 # Env knobs:
 #   SATURN_VERSION        install a specific version (default: latest)
@@ -95,3 +97,5 @@ esac
 
 echo ""
 echo "✓ installed. Start Saturn with:  saturn up"
+echo "  (runs natively and downloads its runtime bundle on first start;"
+echo "   'saturn --vm up' boots the isolated microVM instead)"
