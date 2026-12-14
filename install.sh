@@ -86,6 +86,31 @@ fi
 echo "→ verifying"
 "${INSTALL_DIR}/saturn" --version
 
+# drun may have a different PATH than the installing shell.
+register_desktop() {
+    local exe root data entry line
+    exe="$(cd "$INSTALL_DIR" && pwd)/saturn" || return 1
+    [[ "$exe" != *[$'\r\n\t"\\$`']* ]] || return 1
+    if [ "$use_tarball" = 1 ]; then
+        root="$DATA_HOME/app"
+    else
+        root="$tmp/squashfs-root"
+        (cd "$tmp" && "$exe" --appimage-extract saturn.svg >/dev/null &&
+            "$exe" --appimage-extract saturn.desktop >/dev/null) || return 1
+    fi
+    data="${XDG_DATA_HOME:-$HOME/.local/share}"
+    install -Dm644 "$root/saturn.svg" "$data/icons/hicolor/scalable/apps/saturn.svg" || return 1
+    entry="$tmp/saturn.desktop"
+    while IFS= read -r line; do
+        case "$line" in
+            Exec=*) printf 'Exec="%s"\n' "${exe//%/%%}" ;;
+            *) printf '%s\n' "$line" ;;
+        esac
+    done < "$root/saturn.desktop" > "$entry" || return 1
+    install -Dm644 "$entry" "$data/applications/saturn.desktop"
+}
+register_desktop || echo "NOTE: desktop shortcut unavailable; use the saturn command." >&2
+
 case ":${PATH}:" in
 *":${INSTALL_DIR}:"*) ;;
 *)
