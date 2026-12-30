@@ -1,41 +1,31 @@
-# Saturn self-host
+# Saturn has moved
 
-Run the whole Saturn stack locally in a hardware-isolated microVM — one command, no Docker, no root.
+Saturn now lives at **https://github.com/Zer0dot/saturn**. This repository is no longer updated.
 
-## Install — Linux (x86_64)
+## Install
 
-```sh
-curl -fsSL https://raw.githubusercontent.com/Zer0dot/saturn-selfhost/main/install.sh | bash
-saturn up
-```
-
-**Requirements:**
-
-- x86_64 Linux with `/dev/kvm` (hardware virtualization)
-- Unprivileged user namespaces enabled
-
-`saturn up` checks both up front and prints the exact fix for anything missing.
-
-## Install — macOS (Apple Silicon)
+Linux x86_64, or macOS 14+ on Apple Silicon:
 
 ```sh
-brew tap zer0dot/saturn
-brew trust zer0dot/saturn   # newer brew gates third-party taps
-brew install saturn
-saturn up
+curl -fsSL https://raw.githubusercontent.com/Zer0dot/saturn/main/selfhost/package/install.sh | bash
+~/.local/bin/saturn up
 ```
 
-**Requirements:**
+See the [self-hosting guide](https://github.com/Zer0dot/saturn/blob/main/selfhost/README.md) for requirements and options.
 
-- Apple Silicon; Intel Macs are unsupported
-- macOS 14 Sonoma or newer
+## If you already have Saturn
 
-Upgrade the launcher with `brew upgrade saturn` (`saturn update` refreshes the Saturn image, not the launcher).
+Installs from this repository (0.3.8 and older) look for updates only here. They keep working, but `saturn update` never offers anything newer than 0.3.8. To get updates again:
 
-## Commands
+1. Run `saturn down`.
+2. Run the install command above, with the same `SATURN_INSTALL_DIR` if you set one.
+3. If you use the VM (`saturn --vm up`), run `saturn update` to fetch its new image.
+4. Run `saturn up`.
 
-`saturn up` · `down` · `status` · `logs` · `update` (pull the latest Saturn) · `nuke` (clean slate)
+The installer replaces only the program. Your canvases (`~/.saturn`, or your `SATURN_HOME`) and saved keys stay.
 
-## What it does
+If you installed with Homebrew, also run `brew uninstall saturn` afterwards.
 
-Pulls the Saturn OCI image, boots it in a [libkrun](https://github.com/containers/libkrun) microVM, and opens `http://localhost:8080`. State persists in `~/.saturn`; bring your own LLM API key in-app. Releases here carry the prebuilt AppImage/tarball — see each release's notes for bundled-component licenses and source.
+## Old releases
+
+[Releases up to 0.3.8](https://github.com/Zer0dot/saturn-selfhost/releases) stay available for download but get no fixes.
